@@ -68,4 +68,5 @@ filterwarnings = ["ignore::DeprecationWarning"]
 line-length = 120
 
 [tool.ruff.lint]
-ignore = ["B008"]  # FastAPI Depends() in parameter defaults is idiomatic
+ignore = ["B008", "I001"]  # B008: FastAPI Depends() in defaults; I001: sys.path-based packages.* imports sort divergently
+
