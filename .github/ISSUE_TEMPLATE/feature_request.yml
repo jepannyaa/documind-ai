@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest an idea or improvement for DocuMind AI
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you're trying to solve, not just the solution — it helps us evaluate the request against the roadmap.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What are you trying to do, and what stands in the way?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to happen? Include API/UI ideas if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other approaches you've tried.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I checked the ROADMAP.md and this is not already planned (or I believe it deserves reprioritization).
+          required: false
+        - label: I am willing to help implement or test this feature.
+          required: false
