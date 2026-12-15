@@ -1,5 +1,7 @@
 # DocuMind AI
 
+[![CI](https://github.com/jepannyaa/documind-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/jepannyaa/documind-ai/actions/workflows/ci.yml)
+
 Turn documents into searchable, understandable, actionable knowledge.
 
 DocuMind AI is a self-hosted document intelligence platform. Upload documents, parse and OCR them, search them semantically with RAG, chat with cited answers, compare documents side by side, and extract structured data — all on your own infrastructure.
