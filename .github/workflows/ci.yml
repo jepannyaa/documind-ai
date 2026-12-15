@@ -49,12 +49,17 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
-        # npm ci intermittently fails on runners with
-        # "Exit handler never called" (npm/cli#4844 style);
-        # pin npm and fall back to npm install.
+        # npm ci on GitHub runners intermittently dies with
+        # "Exit handler never called!" — retry up to 3 times.
         run: |
-          npm install -g npm@10.9.4
-          npm ci || npm install
+          set +e
+          for i in 1 2 3; do
+            npm ci --no-audit --no-fund && break
+            echo "npm ci attempt $i failed, retrying..."
+            rm -rf node_modules
+            sleep 10
+            [ "$i" = "3" ] && exit 1
+          done
 
       - name: Build
         run: npm run build
