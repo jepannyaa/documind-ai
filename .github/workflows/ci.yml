@@ -49,17 +49,10 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
-        # npm ci on GitHub runners intermittently dies with
-        # "Exit handler never called!" — retry up to 3 times.
-        run: |
-          set +e
-          for i in 1 2 3; do
-            npm ci --no-audit --no-fund && break
-            echo "npm ci attempt $i failed, retrying..."
-            rm -rf node_modules
-            sleep 10
-            [ "$i" = "3" ] && exit 1
-          done
+        # npm ci on GH runners repeatedly dies with "Exit handler never
+        # called!" after ~2m20s (known npm/cli issue). Yarn 1 installs
+        # from the same lockfile-independent package.json reliably.
+        run: yarn install --frozen-lockfile=false --network-timeout 600000
 
       - name: Build
         run: npm run build
