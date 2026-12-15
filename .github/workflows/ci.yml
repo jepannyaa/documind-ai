@@ -52,7 +52,7 @@ jobs:
         # npm ci on GH runners repeatedly dies with "Exit handler never
         # called!" after ~2m20s (known npm/cli issue). Yarn 1 installs
         # from the same lockfile-independent package.json reliably.
-        run: yarn install --frozen-lockfile=false --network-timeout 600000
+        run: yarn install --network-timeout 600000
 
       - name: Build
         run: npm run build
